@@ -1,0 +1,171 @@
+/* The account pages use a role-specific palette unless a theme was chosen. */
+.auth {
+ --tone:var(--blue);--glint:var(--p3);--mist:var(--tint);--halo:#90f3ff;
+ background:#f4f8ff;grid-template-columns:50% 50%;padding:14px
+}
+[data-role=Student] .auth {--tone:#7139d7;--glint:#b641d3;--mist:#f4edff;--halo:#ffc0ec}
+[data-role=Company] .auth {--tone:#007875;--glint:#00a699;--mist:#ddfaf5;--halo:#61ffd3}
+html[data-theme=orchid] .auth,html[data-theme=lagoon] .auth {--tone:var(--blue);--glint:var(--p3);--mist:var(--tint)}
+.auth .hero {height:calc(100dvh - 28px);min-height:540px;top:14px;border-radius:27px;
+ padding:clamp(28px,6vh,65px) 8%;background:linear-gradient(157deg,#0b1e4a 3%,#2049b9 61%)}
+.auth .hero::before {height:min(65vh,41vw)}
+.hero .sky {z-index:-2;isolation:isolate}
+.sky::before {content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 86% 13%,var(--glint),transparent 53%),
+ radial-gradient(ellipse at 34% 38%,var(--tone),transparent 56%);
+ animation:breathe 8s ease-in-out infinite alternate}
+.hero .brand svg {background:linear-gradient(135deg,#3b7cff,#7850ff)}
+.taglines {position:relative;margin-top:clamp(24px,6.4vh,84px)}
+.taglines h1 {position:absolute;top:0;left:0;font-size:min(3.74vw,6vh);margin:0;animation:none;line-height:1.08}
+.taglines h1 span {background-image:linear-gradient(105deg,#d7ffff,var(--halo),#ffe1ff,#99f6ff)}
+.taglines [aria-hidden=true] {visibility:hidden}
+.taglines [aria-hidden=false] {animation:headline .62s var(--ease)}
+.sky i:first-child {left:54%;top:13%}
+.sky i:nth-child(2) {left:92%;top:35%;width:13px}
+.sky i:nth-child(3) {left:64%;top:36%}
+.sky i:nth-child(6) {top:35%;left:32%}
+.constellation {position:absolute;right:3.5%;top:10.5%;width:min(31%,25vh);aspect-ratio:1;
+ display:grid;place-items:center;pointer-events:none;transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .45s ease-out}
+.orbit {position:absolute;inset:0;transform:rotate(-33deg)}
+.orbit::before,.orbit::after {position:absolute;content:"";border-radius:50%;inset:28% 3%;border:1px solid #cff8ff85}
+.orbit::after {inset:17% 5%;border:1px dashed #d8e9ff69}
+.orbit span {position:absolute;offset-path:ellipse(47% 22% at 50% 50%);offset-distance:58%;
+ animation:pilot 7s linear infinite;width:13%;filter:drop-shadow(0 0 7px #bffaff);z-index:3}
+.orbit svg {display:block;width:100%}
+.medal {width:43%;aspect-ratio:1;position:relative;border-radius:29%;transform:rotate(9deg);
+ animation:levitate 4.6s ease-in-out infinite;background:linear-gradient(145deg,#fff5,#fff1 44%,#b5dfff32);
+ box-shadow:inset 0 0 0 1.3px #ffffff8c,inset 3px 4px 10px #fff2,0 13px 27px #0c0c6655;backdrop-filter:blur(13px)}
+.medal div {position:absolute;inset:0;display:grid;place-items:center;opacity:0;
+ transform:scale(.42) rotate(-45deg);transition:transform .57s var(--ease),opacity .3s}
+.medal .icon {width:57%;height:57%;stroke-width:1.55;filter:drop-shadow(0 3px 3px #15247845)}
+[data-role=Student] [data-emblem=Student],[data-role=Company] [data-emblem=Company],
+[data-role=Admin] [data-emblem=Admin] {opacity:1;transform:none}
+@keyframes headline {from {opacity:0;transform:translateY(15px);filter:blur(4px)}}
+@keyframes pilot {to {offset-distance:158%}}
+@keyframes breathe {to {transform:scale(1.15) translate(-3%,3%)}}
+@keyframes levitate {0%,100%{transform:translateY(-4%) rotate(8deg)}50%{transform:translateY(6%) rotate(-3deg)}}
+.auth-side {min-width:0;padding:60px 6% 32px;background:radial-gradient(ellipse at 87% 21%,var(--mist),transparent 62%),
+ radial-gradient(ellipse at 28% 83%,#d6edff,transparent 56%)}
+.auth-side>.appearance {top:8px;right:3%}
+.auth-side form {
+ --blue:var(--tone);position:relative;isolation:isolate;overflow:hidden;
+ max-width:525px;padding:clamp(26px,3vw,43px);border:1px solid #fff;background:#fffffff7;
+ box-shadow:0 24px 65px #2a4a8e16,0 4px 10px #283e6c08,inset 0 0 0 1px #dde6f6;
+ animation:cardIn .56s var(--ease) backwards}
+.auth-side form::before {content:"";position:absolute;top:0;left:9%;right:9%;
+ height:3px;background:linear-gradient(90deg,transparent,var(--tone),var(--glint),#58cfff,transparent);
+ background-size:170% 100%;animation:spectrum 4.4s ease infinite alternate}
+.auth-side form h1 {font-size:clamp(29px,2.65vw,37px);letter-spacing:-.045em}
+.auth-side form p {font-size:15px;margin-bottom:21px}
+.auth-side .kicker {display:flex;gap:8px;align-items:center;margin-bottom:9px;color:var(--tone)}
+.kicker::before {content:"";width:17px;height:2px;background:currentColor;border-radius:9px}
+.auth-side .input:focus-within,.auth-side .fields input:focus {border-color:var(--tone);box-shadow:0 0 0 4px var(--mist);outline:none}
+.auth-side .input>.icon {width:19px;height:19px;transition:transform .35s var(--ease)}
+.auth-side .input:focus-within>.icon {transform:translateY(-1px) scale(1.12) rotate(-6deg)}
+.auth-side label:focus-within {color:var(--tone)}
+.auth-side .tabs {margin-top:8px;background:#edf2fb;border-radius:14px}
+.tabs span,.switch-roles a {display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600}
+.tabs span .icon,.switch-roles .icon {width:18px;height:18px}
+.tabs::before,.switch-roles a[aria-current=page],.auth-side .primary {
+ background:linear-gradient(120deg,var(--tone),color-mix(in srgb,var(--tone) 45%,var(--glint)));
+ box-shadow:0 4px 12px color-mix(in srgb,var(--tone) 22%,transparent);color:white}
+.tabs input:checked+span .icon,.switch-roles a[aria-current=page] .icon {animation:emerge .46s var(--ease)}
+.auth-side .primary {position:relative;overflow:hidden;isolation:isolate;border-radius:12px;min-height:48px;font-size:15px}
+.auth-side .primary:hover {transform:translateY(-2px)}
+.auth-side .primary::before {position:absolute;content:"";inset:0;
+ background:linear-gradient(105deg,transparent 34%,#fff3,transparent 64%);
+ transform:translateX(-115%);animation:shine 5s 1s ease-in-out infinite;pointer-events:none}
+.auth-side .primary .icon,.join a .icon {transition:transform .35s var(--ease)}
+.auth-side .primary:hover .icon,.join a:hover .icon {transform:translateX(4px)}
+.auth-side .join {align-items:center;gap:7px;font-size:14px;margin-top:20px}
+.join a {display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.join a .icon {width:17px;height:17px}
+.login fieldset,.login>label,.login .remember,.login>.primary,.login .join,.fields label,
+.register .actions,.switch-roles,.milestones,.register .join {
+ animation:stepIn .52s calc(50ms + var(--i,0)*65ms) var(--ease) backwards}
+.login>label:nth-of-type(1),.fields label:nth-child(2) {--i:1}
+.login>label:nth-of-type(2),.fields label:nth-child(3) {--i:2}
+.login .remember,.fields label:nth-child(4) {--i:3}
+.login>.primary,.fields label:nth-child(5),.register .actions {--i:4}
+.login .join,.register .join {--i:5}
+.switch-roles {display:flex;background:#edf2fb;border-radius:14px;margin:19px 0 23px;padding:5px}
+.switch-roles a {width:50%;height:39px;color:var(--muted);border-radius:10px}
+.milestones {display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}
+.milestones li {display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.milestones span {background:#edf2fa;color:#546885;width:24px;height:24px;display:grid;
+ place-items:center;border-radius:50%;transition:background .33s,color .33s}
+.milestones li[aria-current=step] {color:var(--tone)}
+.milestones li[aria-current=step] span {background:var(--tone);color:white;animation:emerge .46s var(--ease)}
+.milestones li.done span {color:#047e67;background:#d8f9ee}
+.milestones .icon {width:16px;height:16px;stroke-width:2.5;display:none}
+.milestones li.done .icon {display:block;animation:emerge .4s var(--ease)}
+.milestones li.done b {display:none}
+.trackbar,.length {height:4px;border-radius:12px;overflow:hidden;background:#edf1f8;margin:13px 0 6px}
+.trackbar i,.length i {display:block;height:100%;border-radius:10px;transition:width .56s var(--ease);
+ width:var(--progress,33.333%);background:linear-gradient(90deg,var(--tone),var(--glint))}
+.register .fields {margin:20px 0 0;gap:15px}
+.register .fields input {height:47px;margin-top:6px}
+[data-role=Student] .step.stage2 .fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+.step.stage2 label:last-child {grid-column:1/-1}
+.actions {display:flex;gap:12px;margin-top:23px}
+.actions .primary {flex:1}
+.actions .light {background:var(--mist)}
+.length i {width:0%;background:var(--tone)}
+.feedback {display:block;font-size:12px;margin-top:8px}
+.feedback.good {color:#007462}
+.feedback.mismatch {color:#b22249}
+.auth-side .hint {font-size:14px;background:var(--mist);padding:10px 12px;border-radius:10px;margin-top:14px}
+.success-mark {display:grid;place-items:center;width:62px;height:62px;color:#08765c;background:#dcfbee;
+ border-radius:50%;margin-bottom:15px;animation:emerge .59s var(--ease)}
+.success-mark .icon {width:33px;height:33px;stroke-dasharray:32;animation:checkIn .7s ease backwards}
+@keyframes shine {0%,55% {transform:translateX(-115%)} 83%,100% {transform:translateX(115%)}}
+@keyframes cardIn {from{opacity:0;transform:perspective(1200px) rotateX(-4deg) translateY(17px)}}
+@keyframes stepIn {from{opacity:0;transform:translateY(12px)}}
+@keyframes emerge {0%{transform:scale(.63) rotate(-14deg)}64%{transform:scale(1.12)}}
+@keyframes checkIn {from{stroke-dashoffset:32}}
+@media(min-width:751px) and (max-width:1060px) {
+ .auth {grid-template-columns:43% 57%}
+ .auth-side {padding-inline:4%}
+ .taglines h1 {font-size:min(3.15vw,5.4vh)}
+ .auth .hero::before {height:min(63vh,42vw)}
+ .auth-side form {padding:26px}
+}
+@media(min-width:751px) and (max-height:820px) {
+ .auth-side {padding:48px 5% 8px}
+ .auth-side>.appearance {top:2px}
+ .auth-side form {padding:22px 30px}
+ .auth-side form h1 {font-size:30px}
+ .auth-side form p {margin-bottom:14px}
+ .auth-side .fields {gap:10px}
+ .auth-side .fields input {height:42px}
+ .auth-side .full,.actions {margin-top:17px}
+ .switch-roles {margin:14px 0 16px}
+ .auth-side .join {margin-top:14px}
+}
+@media(max-width:750px) {
+ .auth {padding:9px}
+ .auth .hero {height:155px;min-height:0;top:0;border-radius:20px;padding:21px}
+ .auth .hero::before {width:51%;height:100%}
+ .taglines {margin-top:18px}
+ .taglines h1 {font-size:clamp(20px,5.5vw,28px)}
+ .constellation {top:3%;right:44%;width:55px}
+ .sky i {display:none}
+ .auth-side {padding:9px 0;align-items:center}
+ .auth-side>.appearance {top:auto;right:auto;position:relative;margin:0 3px 9px}
+ .auth-side form {padding:22px 17px;border-radius:20px}
+ .auth-side form p {font-size:14px;margin-bottom:17px}
+ .tabs span {font-size:13px}
+ .auth-side .join {font-size:13px}
+ .auth-side .hint {font-size:12px}
+}
+@media(max-width:455px) {
+ .tabs span .icon,.constellation {display:none}
+ .milestones li {font-size:11px;gap:4px}
+ .milestones span {width:20px;height:20px}
+}
+@media(max-width:365px) {
+ .auth .hero {padding:18px 12px}
+ .auth-side form {padding:19px 13px}
+ .milestones li {font-size:10px}
+ .auth-side label {font-size:12px}
+}

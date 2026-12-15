@@ -1,0 +1,19 @@
+PLACEPILOT   |   PYTHON + MONGODB
+
+1. PlacePilot folder mein saari project files hain.
+2. Python 3.12 ya 3.13 aur MongoDB Community Server install karein.
+   MongoDB service running honi chahiye.
+3. Demo-Web.bat par double-click karein. Terminal khula rakhein.
+   Desktop app ke liye Demo-Desktop.bat kholein.
+
+DEMO LOGIN
+Role         Username     Password
+Admin        admin        Demo@2027!
+Student      student      Demo@2027!
+Company      company      Demo@2027!
+
+Apne data ke liye Start-Web.bat ya Start-Desktop.bat use karein.
+Pehli baar apna admin username aur password banayein.
+Recovery code save kar lein. Purane records automatically import nahi honge.
+
+Full instructions README.md mein hain.
